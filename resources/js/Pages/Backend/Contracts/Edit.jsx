@@ -57,8 +57,7 @@ export default function Edit({ auth, contract }) {
         if (!selectedPackage) return
 
         const serviceDetails = selectedPackage.package_services
-            .map((s) => `- ${s.details}`)
-            .join("\n")
+            .map((s) => s.details)
 
         const totalFee = selectedPackage.price
         const depositAmount = (totalFee * 0.2).toFixed(2) // Default 20% deposit
@@ -77,7 +76,11 @@ export default function Edit({ auth, contract }) {
         let newContent = contract.content
         Object.keys(data.data).forEach((key) => {
             const regex = new RegExp(`\\[${key}\\]`, "g")
-            newContent = newContent.replace(regex, data.data[key])
+            let value = data.data[key]
+            if (key === "SERVICE_DETAILS" && Array.isArray(value)) {
+                value = value.map(v => `- ${v}`).join("\n")
+            }
+            newContent = newContent.replace(regex, value)
         })
         setData("content", newContent)
         setShowVariableModal(false)
@@ -223,20 +226,73 @@ export default function Edit({ auth, contract }) {
                                         </select>
                                     </div>
                                 )}
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className={group.title === "Service Details" ? "space-y-4" : "grid grid-cols-2 gap-4"}>
                                     {group.items.map((variable) => (
-                                        <div key={variable}>
+                                        <div key={variable} className={variable === "SERVICE_DETAILS" ? "col-span-2" : ""}>
                                             <label className="block text-xs font-semibold text-gray-500 uppercase">
                                                 {variable.replace(/_/g, " ").replace(/PHOTOGRAPHER|CLIENT|EVENT/g, "").trim()}
                                             </label>
-                                            <input
-                                                type="text"
-                                                value={data.data[variable] || ""}
-                                                onChange={(e) =>
-                                                    handleVariableChange(variable, e.target.value)
-                                                }
-                                                className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                                            />
+                                            {variable === "SERVICE_DETAILS" ? (
+                                                <div className="space-y-2">
+                                                    {(Array.isArray(data.data[variable]) ? data.data[variable] : (data.data[variable] ? data.data[variable].split('\n').map(s => s.replace(/^- /, '')) : [""])).map((service, idx) => (
+                                                        <div key={idx} className="flex items-center space-x-2">
+                                                            <input
+                                                                type="text"
+                                                                value={service}
+                                                                onChange={(e) => {
+                                                                    const newList = Array.isArray(data.data[variable])
+                                                                        ? [...data.data[variable]]
+                                                                        : (data.data[variable] ? data.data[variable].split('\n').map(s => s.replace(/^- /, '')) : [""]);
+                                                                    newList[idx] = e.target.value;
+                                                                    handleVariableChange(variable, newList);
+                                                                }}
+                                                                className="block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                                                placeholder="Service detail"
+                                                            />
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => {
+                                                                    const newList = Array.isArray(data.data[variable])
+                                                                        ? [...data.data[variable]]
+                                                                        : (data.data[variable] ? data.data[variable].split('\n').map(s => s.replace(/^- /, '')) : [""]);
+                                                                    newList.splice(idx, 1);
+                                                                    handleVariableChange(variable, newList);
+                                                                }}
+                                                                className="text-red-600 hover:text-red-800"
+                                                            >
+                                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                                                    <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    ))}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            const newList = Array.isArray(data.data[variable])
+                                                                ? [...data.data[variable]]
+                                                                : (data.data[variable] ? data.data[variable].split('\n').map(s => s.replace(/^- /, '')) : [""]);
+                                                            newList.push("");
+                                                            handleVariableChange(variable, newList);
+                                                        }}
+                                                        className="text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center"
+                                                    >
+                                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                                            <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
+                                                        </svg>
+                                                        Add Service Item
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <input
+                                                    type="text"
+                                                    value={data.data[variable] || ""}
+                                                    onChange={(e) =>
+                                                        handleVariableChange(variable, e.target.value)
+                                                    }
+                                                    className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                                />
+                                            )}
                                         </div>
                                     ))}
                                 </div>
