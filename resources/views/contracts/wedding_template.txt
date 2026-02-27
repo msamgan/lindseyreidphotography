@@ -1,0 +1,48 @@
+WEDDING PHOTOGRAPHY CONTRACT
+
+This Agreement is made on [DATE] between:
+
+PHOTOGRAPHER:
+[PHOTOGRAPHER_NAME]
+[PHOTOGRAPHER_ADDRESS]
+[PHOTOGRAPHER_PHONE]
+[PHOTOGRAPHER_EMAIL]
+
+AND
+
+CLIENT:
+[CLIENT_NAME]
+[CLIENT_ADDRESS]
+[CLIENT_PHONE]
+[CLIENT_EMAIL]
+
+1. EVENT DETAILS:
+Event: Wedding Photography
+Date: [EVENT_DATE]
+Start Time: [START_TIME]
+End Time: [END_TIME]
+Location: [EVENT_LOCATION]
+
+2. SERVICES:
+The Photographer will provide professional wedding photography services as follows:
+[SERVICE_DETAILS]
+
+3. FEES:
+The total fee for the services is [TOTAL_FEE].
+A non-refundable deposit of [DEPOSIT_AMOUNT] is required to secure the date.
+The remaining balance of [BALANCE_AMOUNT] is due [DUE_DATE].
+
+4. CANCELLATION:
+In the event of cancellation by the Client, the Photographer will retain the non-refundable deposit.
+If the Photographer is unable to perform due to unforeseen circumstances, all fees paid, including the deposit, will be returned to the Client.
+
+5. COPYRIGHT AND USAGE:
+The Photographer retains the copyright to all images. The Client is granted a personal use license to print and share the images for non-commercial purposes.
+
+SIGNATURES:
+
+__________________________
+Photographer
+
+__________________________
+Client

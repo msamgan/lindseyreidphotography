@@ -16,6 +16,10 @@ const mainMenu = [
     {
         name: "Gallery",
         href: route("admin.gallery")
+    },
+    {
+        name: "Contracts",
+        href: route("admin.contracts")
     }
 ]
 

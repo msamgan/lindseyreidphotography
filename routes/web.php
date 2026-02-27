@@ -11,5 +11,6 @@ Route::get('/dashboard', function () {
 
 require __DIR__ . '/custom/pricing.php';
 require __DIR__ . '/custom/gallery.php';
+require __DIR__ . '/custom/contracts.php';
 require __DIR__ . '/custom/profile.php';
 require __DIR__ . '/auth.php';
