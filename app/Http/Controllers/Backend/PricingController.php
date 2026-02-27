@@ -58,6 +58,30 @@ class PricingController extends Controller
         return Package::query()->count();
     }
 
+    public function store(Request $request): JsonResponse
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'type' => 'required|string|in:primary,secondary',
+        ]);
+
+        try {
+            $package = Package::query()->create([
+                'name' => $request->get('name'),
+                'price' => $request->get('price'),
+                'type' => $request->get('type'),
+            ]);
+
+            return response()->json([
+                'message' => 'Package created successfully',
+                'package' => $package->load('package_services')
+            ], 201);
+        } catch (Exception $e) {
+            return response()->json(['message' => 'An error occurred while creating package'], 500);
+        }
+    }
+
     public function addService(Request $request): JsonResponse
     {
         $packageId = $request->get('package_id');
@@ -102,6 +126,21 @@ class PricingController extends Controller
             return response()->json(['message' => 'Service deleted successfully'], 200);
         } catch (Exception $e) {
             return response()->json(['message' => 'An error occurred while deleting service'], 500);
+        }
+    }
+
+    public function delete(Request $request): JsonResponse
+    {
+        $packageId = $request->get('id');
+
+        try {
+            $package = Package::query()->findOrFail($packageId);
+            $package->package_services()->delete();
+            $package->delete();
+
+            return response()->json(['message' => 'Package deleted successfully'], 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting package'], 500);
         }
     }
 }

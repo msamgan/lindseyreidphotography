@@ -5,7 +5,7 @@ import TrashSvg from "@/Components/svgs/TrashSvg.jsx"
 import AddService from "@/Pages/Backend/Components/AddService.jsx"
 import Swal from "sweetalert2"
 
-export default function PricingCard({ pack }) {
+export default function PricingCard({ pack, onDeleted }) {
     const [price, setPrice] = useState(pack.price)
     const [name, setName] = useState(pack.name)
     const [services, setServices] = useState(pack.package_services)
@@ -43,6 +43,33 @@ export default function PricingCard({ pack }) {
         setServices([...services, newService])
     }
 
+    const deletePackage = () => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios
+                    .post(route("admin.pricing.delete"), {
+                        id: pack.id
+                    })
+                    .then((response) => {
+                        onDeleted(pack.id)
+                        Swal.fire("Deleted!", "The package has been deleted.", "success")
+                    })
+                    .catch((error) => {
+                        console.error(error)
+                        Swal.fire("Error!", "An error occurred while deleting the package.", "error")
+                    })
+            }
+        })
+    }
+
     const updatePrice = () => {
         axios
             .post(route("admin.pricing.update"), {
@@ -58,7 +85,13 @@ export default function PricingCard({ pack }) {
     }
 
     return (
-        <div className="p-4 m-4 shadow-md bg-gray-50 text-gray-800">
+        <div className="p-4 m-4 shadow-md bg-gray-50 text-gray-800 relative group/card">
+            <button
+                className="absolute top-2 right-2 hidden group-hover/card:block text-red-500"
+                onClick={deletePackage}
+            >
+                <TrashSvg className="w-6 h-6" />
+            </button>
             <div className="space-y-4">
                 <div className="space-y-2">
                     <EditSave
