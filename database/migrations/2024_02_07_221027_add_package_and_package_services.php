@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\PackageType;
 use App\Models\Package;
 use Illuminate\Database\Migrations\Migration;
 
@@ -28,19 +29,19 @@ return new class extends Migration
         Package::create([
             'name' => 'Family Portrait',
             'price' => 200,
-            'type' => 'secondary',
+            'type' => PackageType::SECONDARY,
         ]);
 
         Package::create([
             'name' => 'Engagement Session',
             'price' => 250,
-            'type' => 'secondary',
+            'type' => PackageType::SECONDARY,
         ]);
 
         Package::create([
             'name' => 'New Born and Children',
             'price' => 300,
-            'type' => 'secondary',
+            'type' => PackageType::SECONDARY,
         ]);
     }
 
