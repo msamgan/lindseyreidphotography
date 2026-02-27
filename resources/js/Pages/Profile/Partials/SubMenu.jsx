@@ -2,7 +2,7 @@ import NavLink from "@/Components/NavLink.jsx"
 
 export default function SubMenu() {
     return (
-        <>
+        <ul className="flex items-center space-x-4">
             <li className="flex">
                 <NavLink href={route("profile.edit")} className={""} active={route().current("profile.edit")}>
                     Profile
@@ -26,6 +26,6 @@ export default function SubMenu() {
                     Danger Zone
                 </NavLink>
             </li>*/}
-        </>
+        </ul>
     )
 }
