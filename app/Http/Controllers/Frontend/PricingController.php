@@ -14,6 +14,7 @@ class PricingController extends Controller
         $primaryPackages = Package::query()->where('type', 'primary')
             ->with('package_services')->get();
 
+
         $secondaryPackages = Package::query()->where('type', 'secondary')
             ->with('package_services')->get();
 

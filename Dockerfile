@@ -31,6 +31,12 @@ COPY --chown=www-data:www-data . /var/www
 # Install npm dependencies
 RUN npm install
 
+# Add alias for php artisan (available in interactive shells)
+RUN mkdir -p /etc/profile.d \
+    && echo 'alias art="php artisan"' > /etc/profile.d/art.sh
+# Ensure ash reads /etc/profile for interactive shells
+ENV ENV="/etc/profile"
+
 # Expose port 8000 and start php-fpm server
 EXPOSE 8000
 CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]

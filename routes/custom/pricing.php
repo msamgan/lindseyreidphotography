@@ -10,4 +10,7 @@ Route::middleware(['auth', 'verified'])->prefix('backend/package')->group(functi
     Route::post('/update/name', [PricingController::class, 'updateName'])->name('admin.name.update');
 
     Route::get('/count', [PricingController::class, 'packageCount'])->name('admin.packages.count');
+    Route::post('/add/service', [PricingController::class, 'addService'])->name('admin.service.add');
+    Route::post('/update/service', [PricingController::class, 'updateService'])->name('admin.service.update');
+    Route::post('/delete/service', [PricingController::class, 'deleteService'])->name('admin.service.delete');
 });

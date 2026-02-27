@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Package;
+use App\Models\PackageService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -55,5 +56,52 @@ class PricingController extends Controller
     public function packageCount(): int
     {
         return Package::query()->count();
+    }
+
+    public function addService(Request $request): JsonResponse
+    {
+        $packageId = $request->get('package_id');
+        $details = $request->get('details');
+
+        try {
+            $service = PackageService::create([
+                'package_id' => $packageId,
+                'details' => $details,
+            ]);
+
+            return response()->json([
+                'message' => 'Service added successfully',
+                'service' => $service
+            ], 201);
+        } catch (Exception $e) {
+            return response()->json(['message' => 'An error occurred while adding service'], 500);
+        }
+    }
+
+    public function updateService(Request $request): JsonResponse
+    {
+        $serviceId = $request->get('id');
+        $details = $request->get('data');
+
+        try {
+            PackageService::query()->where('id', $serviceId)->update(['details' => $details]);
+
+            return response()->json(['message' => 'Service updated successfully'], 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating service'], 500);
+        }
+    }
+
+    public function deleteService(Request $request): JsonResponse
+    {
+        $serviceId = $request->get('id');
+
+        try {
+            PackageService::query()->where('id', $serviceId)->delete();
+
+            return response()->json(['message' => 'Service deleted successfully'], 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting service'], 500);
+        }
     }
 }
