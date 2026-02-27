@@ -101,16 +101,10 @@ export default function AuthenticatedLayout({ user, header, subMenu, children })
             </nav>
 
             {header && (
-                <header className="p-4 bg-white text-gray-800">
-                    <div className="container flex justify-between h-16 mx-auto">
-                        <a
-                            rel="noopener noreferrer"
-                            aria-label="Back to homepage"
-                            className="flex items-center p-2"
-                        >
-                            {header}
-                        </a>
-                        <ul className="items-stretch hidden space-x-3 md:flex">{subMenu}</ul>
+                <header className="bg-white shadow">
+                    <div className="container mx-auto py-6 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+                        {header}
+                        {subMenu}
                     </div>
                 </header>
             )}

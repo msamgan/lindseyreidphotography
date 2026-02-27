@@ -10,7 +10,8 @@ export default function EditSave({
     displayData,
     updateRoute,
     updateId,
-    dataUpdateSetter
+    dataUpdateSetter,
+    inputClassName = "text-2xl"
 }) {
     const [data, setData] = useState(displayData)
     const [editing, setEditing] = useState(false)
@@ -33,16 +34,16 @@ export default function EditSave({
 
     return (
         <div className={className}>
-            <div className={editing ? "hidden" : "show" + " flex flex-row"}>
+            <div className={(editing ? "hidden" : "show") + " flex flex-row items-center"}>
                 {displayHtml}
                 <button title={"Edit"} className="" onClick={() => setEditing(!editing)}>
                     <EditSvg className="w-5 h-5 ml-3" />
                 </button>
-                <span className="ml-2 mt-4 text-lg text-gray-500">{editStatus}</span>
+                <span className="ml-2 text-sm text-gray-500">{editStatus}</span>
             </div>
-            <div className={editing ? "show" : "hidden" + " flex flex-row"}>
+            <div className={(editing ? "show" : "hidden") + " flex flex-row items-center"}>
                 <TextInput
-                    className={"text-2xl w-fit"}
+                    className={inputClassName + " w-fit"}
                     type="text"
                     value={data}
                     onChange={(e) => setData(e.target.value)}

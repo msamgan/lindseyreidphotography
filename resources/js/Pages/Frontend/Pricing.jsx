@@ -12,7 +12,7 @@ export default function Pricing({ primaryPackages, secondaryPackages }) {
                     <div className="flex flex-wrap items-stretch -mx-4">
                         {primaryPackages.map((pack, index) => {
                             return (
-                                <div className="flex w-full mb-8 sm:px-4 md:w-1/2 lg:w-1/3 lg:mb-0" key={index}>
+                                <div className="flex w-full mb-8 sm:px-4 md:w-1/2 lg:w-1/3 lg:mb-0 mt-12" key={index}>
                                     <div className="flex flex-grow flex-col p-6 space-y-6 rounded shadow sm:p-8 bg-gray-50">
                                         <div className="space-y-2">
                                             <h4 className="text-2xl font-bold sunydale mb-2">{pack.name}</h4>
