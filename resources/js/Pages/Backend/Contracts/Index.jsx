@@ -1,12 +1,24 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout"
-import { Head } from "@inertiajs/react"
+import { Head, Link } from "@inertiajs/react"
+import { useState } from "react"
+import CreateContract from "@/Pages/Backend/Contracts/CreateContract"
 
 export default function Index({ auth, contracts }) {
+    const [showCreateModal, setShowCreateModal] = useState(false)
+
     return (
         <AuthenticatedLayout
             user={auth.user}
             header={
                 <h2 className="font-semibold text-xl text-gray-800 leading-tight">Contracts</h2>
+            }
+            subMenu={
+                <button
+                    onClick={() => setShowCreateModal(true)}
+                    className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition duration-150 ease-in-out"
+                >
+                    Create Contract
+                </button>
             }
         >
             <Head title="Contracts" />
@@ -35,6 +47,9 @@ export default function Index({ auth, contracts }) {
                                                 Template
                                             </th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Actions
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                                 Created At
                                             </th>
                                         </tr>
@@ -42,7 +57,7 @@ export default function Index({ auth, contracts }) {
                                     <tbody className="bg-white divide-y divide-gray-200">
                                         {contracts.length === 0 && (
                                             <tr>
-                                                <td colSpan="6" className="px-6 py-4 text-center text-gray-500">
+                                                <td colSpan="7" className="px-6 py-4 text-center text-gray-500">
                                                     No contracts found.
                                                 </td>
                                             </tr>
@@ -71,6 +86,14 @@ export default function Index({ auth, contracts }) {
                                                     {contract.template || 'N/A'}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                                    <Link
+                                                        href={route("admin.contracts.edit", contract.id)}
+                                                        className="text-indigo-600 hover:text-indigo-900 mr-3"
+                                                    >
+                                                        Edit
+                                                    </Link>
+                                                </td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                                                     {new Date(contract.created_at).toLocaleDateString()}
                                                 </td>
                                             </tr>
@@ -82,6 +105,11 @@ export default function Index({ auth, contracts }) {
                     </div>
                 </div>
             </div>
+
+            <CreateContract
+                show={showCreateModal}
+                onClose={() => setShowCreateModal(false)}
+            />
         </AuthenticatedLayout>
     )
 }
